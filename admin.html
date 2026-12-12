@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Panel admin | Son del Valle</title>
+  <meta name="description" content="Son del Valle, Banda Orquesta de Quillabamba (Cusco). Música en vivo para festividades, comparsas y celebraciones.">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="version" content="4.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🎺</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Lobster&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=4">
+</head>
+<body data-pagina="admin">
+<div id="cabecera"></div>
+
+<div class="titulo-pagina"><div class="contenedor"><h1>Panel del administrador</h1><p>Control total: agrega, edita y elimina eventos, fotos e integrantes, y gestiona usuarios</p>
+  <p id="admin-sesion" class="sesion-linea"></p></div></div>
+<main class="contenedor">
+  <div id="aviso" class="tarjeta-form oculto"><p id="aviso-msg" class="mensaje"></p><p style="text-align:center"><a class="btn btn-oscuro" href="index.html">Volver al inicio</a></p></div>
+
+  <div id="panel" class="panel oculto">
+    <div class="stats" id="stats">
+      <div class="stat"><b id="n-eventos">–</b><span>Eventos</span></div>
+      <div class="stat"><b id="n-fotos">–</b><span>Fotos</span></div>
+      <div class="stat"><b id="n-integrantes">–</b><span>Integrantes</span></div>
+      <div class="stat"><b id="n-usuarios">–</b><span>Usuarios</span></div>
+    </div>
+
+    <div class="acciones-rapidas">
+      <button class="btn btn-dorado" type="button" data-ir="eventos" data-enfocar="ev-titulo">＋ Nuevo evento</button>
+      <button class="btn btn-dorado" type="button" data-ir="fotos" data-enfocar="fo-archivos">＋ Subir fotos</button>
+      <button class="btn btn-dorado" type="button" data-ir="integrantes" data-enfocar="in-nombre">＋ Nuevo integrante</button>
+      <button class="btn btn-oscuro" type="button" data-ir="usuarios">Gestionar usuarios</button>
+    </div>
+    <ul class="chips" aria-label="Lo que puede hacer el administrador">
+      <li>Cargar imágenes</li><li>Agregar eventos</li><li>Editar eventos</li><li>Eliminar eventos</li>
+      <li>Agregar integrantes</li><li>Editar integrantes</li><li>Eliminar fotos</li><li>Decidir qué es público</li><li>Cambiar roles</li>
+    </ul>
+
+    <div id="bloque-inicial" class="caja-inicial oculto">
+      <h3>Faltan datos en tu base de datos</h3>
+      <p>Alguna lista está vacía (eventos, fotos o integrantes). Con un clic se cargan los 3 eventos con sus flyers, al director y las 17 fotos que vienen en el proyecto. Solo se llenan las listas que estén vacías.</p>
+      <button class="btn btn-dorado" type="button" id="btn-inicial">Cargar contenido inicial</button>
+      <p id="msg-inicial" class="mensaje oculto" role="status"></p>
+    </div>
+
+    <div class="pestanas pestanas-admin">
+      <button class="activa" data-tab="eventos" type="button">Eventos</button>
+      <button data-tab="fotos" type="button">Fotos</button>
+      <button data-tab="integrantes" type="button">Integrantes</button>
+      <button data-tab="usuarios" type="button">Usuarios</button>
+    </div>
+
+    <section id="tab-eventos">
+      <form id="form-evento" class="tarjeta-form ancha">
+        <h2 id="titulo-form-evento">Nuevo evento</h2>
+        <input type="hidden" id="ev-id">
+        <div class="campo"><label for="ev-titulo">Título</label><input id="ev-titulo" required></div>
+        <div class="campo"><label for="ev-desc">Descripción</label><textarea id="ev-desc" rows="3"></textarea></div>
+        <div class="fila-campos">
+          <div class="campo"><label for="ev-fecha">Inicio</label><input id="ev-fecha" type="datetime-local" required></div>
+          <div class="campo"><label for="ev-fin">Fin (opcional)</label><input id="ev-fin" type="datetime-local"></div>
+        </div>
+        <div class="fila-campos">
+          <div class="campo"><label for="ev-lugar">Lugar</label><input id="ev-lugar"></div>
+          <div class="campo"><label for="ev-flyer">Flyer (imagen, máx. 5 MB)</label><input id="ev-flyer" type="file" accept="image/*"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="ev-publico"> Visible para visitantes (sin iniciar sesión)</label>
+        <div class="acciones-fila">
+          <button class="btn btn-dorado" type="submit">Guardar evento</button>
+          <button class="btn btn-oscuro oculto" type="button" id="ev-cancelar">Cancelar edición</button>
+        </div>
+        <p id="msg-evento" class="mensaje oculto" role="status"></p>
+      </form>
+      <div class="tabla-envoltorio"><table>
+        <thead><tr><th>Flyer</th><th>Evento</th><th>Fecha</th><th>Acciones</th></tr></thead>
+        <tbody id="tabla-eventos"><tr><td colspan="4" class="vacio">Cargando...</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section id="tab-fotos" class="oculto">
+      <form id="form-fotos" class="tarjeta-form ancha">
+        <h2>Agregar fotos a la galería</h2>
+        <div class="fila-campos">
+          <div class="campo"><label for="fo-archivos">Fotos (puedes elegir varias, máx. 5 MB c/u)</label><input id="fo-archivos" type="file" accept="image/*" multiple></div>
+          <div class="campo"><label for="fo-titulo">Título (opcional)</label><input id="fo-titulo"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="fo-publico"> Hacer públicas las fotos que subo (las ve cualquier visitante)</label><br>
+        <button class="btn btn-dorado" type="submit">Subir fotos</button>
+        <p id="msg-fotos" class="mensaje oculto" role="status"></p>
+      </form>
+      <p style="color:var(--gris)"><strong id="total-fotos">0</strong> fotos en la galería. Marca “Público” en las que quieras que vea cualquier visitante; el resto solo las ven los usuarios con sesión.</p>
+      <div class="galeria-admin" id="galeria-admin"></div>
+    </section>
+
+    <section id="tab-integrantes" class="oculto">
+      <form id="form-integrante" class="tarjeta-form ancha">
+        <h2 id="titulo-form-integrante">Nuevo integrante</h2>
+        <input type="hidden" id="in-id">
+        <div class="fila-campos">
+          <div class="campo"><label for="in-nombre">Nombre completo</label><input id="in-nombre" required></div>
+          <div class="campo"><label for="in-cargo">Cargo (ej. Director, Músico)</label><input id="in-cargo"></div>
+        </div>
+        <div class="fila-campos">
+          <div class="campo"><label for="in-instrumento">Instrumento</label><input id="in-instrumento"></div>
+          <div class="campo"><label for="in-foto">Foto (máx. 5 MB)</label><input id="in-foto" type="file" accept="image/*"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="in-publico"> Visible para visitantes (sin iniciar sesión)</label>
+        <div class="acciones-fila">
+          <button class="btn btn-dorado" type="submit">Guardar integrante</button>
+          <button class="btn btn-oscuro oculto" type="button" id="in-cancelar">Cancelar edición</button>
+        </div>
+        <p id="msg-integrante" class="mensaje oculto" role="status"></p>
+      </form>
+      <div class="tabla-envoltorio"><table>
+        <thead><tr><th>Foto</th><th>Integrante</th><th>Instrumento</th><th>Acciones</th></tr></thead>
+        <tbody id="tabla-integrantes"><tr><td colspan="4" class="vacio">Cargando...</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section id="tab-usuarios" class="oculto">
+      <p class="mensaje info" style="margin:0 0 16px">Aquí ves a todos los usuarios registrados y puedes darles o quitarles el rol de administrador.</p>
+      <p id="msg-usuarios" class="mensaje oculto" style="margin:0 0 16px" role="status"></p>
+      <div class="tabla-envoltorio"><table>
+        <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Acciones</th></tr></thead>
+        <tbody id="tabla-usuarios"><tr><td colspan="4" class="vacio">Cargando...</td></tr></tbody>
+      </table></div>
+    </section>
+  </div>
+</main>
+<div id="pie"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/respaldo.js?v=4"></script>
+<script src="js/common.js?v=4"></script>
+<script src="js/admin.js?v=4"></script>
+</body>
+</html>

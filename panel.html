@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi panel | Son del Valle</title>
+  <meta name="description" content="Son del Valle, Banda Orquesta de Quillabamba (Cusco). Música en vivo para festividades, comparsas y celebraciones.">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="version" content="4.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🎺</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Lobster&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=4">
+</head>
+<body data-pagina="panel">
+<div id="cabecera"></div>
+
+<div class="titulo-pagina"><div class="contenedor"><h1 id="saludo">Mi panel</h1><p>Panel del usuario · aquí puedes ver todo el contenido y contactar a la banda</p></div></div>
+<main>
+  <div class="contenedor">
+    <div id="aviso" class="tarjeta-form oculto"><p id="aviso-msg" class="mensaje"></p><p style="text-align:center"><a class="btn btn-oscuro" href="index.html">Volver al inicio</a></p></div>
+  </div>
+
+  <div id="panel" class="oculto">
+    <section class="seccion" style="padding-bottom:30px"><div class="contenedor">
+      <div class="rejilla-panel">
+        <div class="tarjeta-form ancha">
+          <h2>Mi cuenta</h2>
+          <dl class="datos-cuenta">
+            <div><dt>Nombre</dt><dd id="pf-nombre">—</dd></div>
+            <div><dt>Correo</dt><dd id="pf-correo">—</dd></div>
+            <div><dt>Tipo de cuenta</dt><dd><span id="pf-rol" class="insignia cliente">Usuario</span></dd></div>
+          </dl>
+          <p class="nota-suave">Tu cuenta puede <strong>ver todo</strong> y <strong>contactar</strong> a la banda. Solo el administrador agrega o modifica contenido.</p>
+          <p id="aviso-rol" class="mensaje info oculto" role="status" style="margin-top:14px"></p>
+          <a id="enlace-admin" class="btn btn-dorado btn-chico oculto" href="admin.html" style="margin-top:14px">Ir al panel de administrador</a>
+        </div>
+
+        <div class="tarjeta-contacto">
+          <h3>Contactar a la banda</h3>
+          <p>Escríbele al director por WhatsApp. El mensaje ya va escrito.</p>
+          <div class="numero">916 539 027</div>
+          <div class="acciones" style="justify-content:flex-start"><a class="btn btn-wa" data-wa href="#">Contáctanos por WhatsApp</a></div>
+          <hr style="border:0;border-top:1px solid rgba(255,255,255,.12);margin:22px 0 16px">
+          <div class="redes" data-redes></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="seccion marfil-2" id="panel-eventos-sec"><div class="contenedor">
+      <div class="encabezado-seccion"><div class="divisor">♪</div><span class="eyebrow">Agenda</span><h2>Eventos</h2></div>
+      <div class="rejilla-eventos" id="panel-eventos"><p class="vacio">Cargando eventos...</p></div>
+    </div></section>
+
+    <section class="seccion oscura" id="panel-galeria-sec"><div class="contenedor">
+      <div class="encabezado-seccion"><div class="divisor">♪</div><span class="eyebrow">Galería</span><h2>Fotos de la banda</h2></div>
+      <div class="rejilla-galeria" id="panel-galeria"><p class="vacio">Cargando fotos...</p></div>
+      <div class="centrar"><a class="btn btn-borde" href="banda.html#galeria">Abrir la galería completa</a></div>
+    </div></section>
+
+    <section class="seccion" id="panel-integrantes-sec"><div class="contenedor">
+      <div class="encabezado-seccion"><div class="divisor">♪</div><span class="eyebrow">La banda</span><h2>Integrantes</h2></div>
+      <div class="rejilla-integrantes rejilla-integrantes-previa" id="panel-integrantes"><p class="vacio">Cargando...</p></div>
+    </div></section>
+
+    <section class="seccion carbon"><div class="contenedor">
+      <form id="form-clave" class="tarjeta-form" style="margin:0 auto">
+        <h2>Cambiar mi contraseña</h2>
+        <div class="campo"><label for="cl-nueva">Nueva contraseña</label><input id="cl-nueva" type="password" minlength="6" required autocomplete="new-password"></div>
+        <div class="campo"><label for="cl-repetir">Repite la contraseña</label><input id="cl-repetir" type="password" minlength="6" required autocomplete="new-password"></div>
+        <button class="btn btn-oscuro" type="submit">Actualizar contraseña</button>
+        <p id="msg-clave" class="mensaje oculto" role="status"></p>
+      </form>
+    </div></section>
+  </div>
+</main>
+<div id="pie"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/respaldo.js?v=4"></script>
+<script src="js/common.js?v=4"></script>
+<script src="js/panel.js?v=4"></script>
+</body>
+</html>

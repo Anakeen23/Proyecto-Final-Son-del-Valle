@@ -1,0 +1,5 @@
+# No subir: contiene fotos originales y la contrasena del administrador
+carga-inicial/
+.env
+.DS_Store
+node_modules/

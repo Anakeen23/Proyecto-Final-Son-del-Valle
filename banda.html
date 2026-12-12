@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Eventos, galería e integrantes | Son del Valle</title>
+  <meta name="description" content="Son del Valle, Banda Orquesta de Quillabamba (Cusco). Música en vivo para festividades, comparsas y celebraciones.">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="version" content="4.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🎺</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Lobster&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=4">
+</head>
+<body data-pagina="banda">
+<div id="cabecera"></div>
+
+
+<div class="titulo-pagina"><div class="contenedor"><h1 class="nombre-script">Son del Valle</h1><p>Eventos, galería e integrantes de la banda</p></div></div>
+<main class="seccion" style="padding-top:40px">
+  <div class="contenedor">
+    <div id="aviso-sesion"></div>
+    <div class="pestanas pestanas-centro">
+      <a class="tab activa" data-tab="eventos" href="#eventos">Eventos</a>
+      <a class="tab" data-tab="galeria" href="#galeria">Galería</a>
+      <a class="tab" data-tab="integrantes" href="#integrantes">Integrantes</a>
+    </div>
+
+    <section id="sec-eventos">
+      <div class="rejilla-eventos" id="eventos-proximos"><p class="vacio">Cargando eventos...</p></div>
+      <div id="bloque-pasados" class="oculto" style="margin-top:56px">
+        <div class="encabezado-seccion" style="margin-bottom:28px"><span class="eyebrow">Historial</span><h2>Eventos pasados</h2></div>
+        <div class="rejilla-eventos" id="eventos-pasados"></div>
+      </div>
+      <div class="centrar"><a class="btn btn-wa" data-wa href="#">Contáctanos para tu evento</a></div>
+    </section>
+
+    <section id="sec-galeria" class="oculto">
+      <div class="rejilla-galeria" id="galeria"><p class="vacio">Cargando fotos...</p></div>
+    </section>
+
+    <section id="sec-integrantes" class="oculto">
+      <div class="rejilla-integrantes" id="lista-integrantes"><p class="vacio">Cargando...</p></div>
+    </section>
+  </div>
+</main>
+<div id="pie"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/respaldo.js?v=4"></script>
+<script src="js/common.js?v=4"></script>
+<script src="js/banda.js?v=4"></script>
+</body>
+</html>

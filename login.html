@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ingresar | Son del Valle</title>
+  <meta name="description" content="Son del Valle, Banda Orquesta de Quillabamba (Cusco). Música en vivo para festividades, comparsas y celebraciones.">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="version" content="4.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🎺</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Lobster&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=4">
+</head>
+<body data-pagina="login">
+<div id="cabecera"></div>
+
+<main class="login">
+  <section class="login-lado">
+    <span class="eyebrow eyebrow-nombre" style="justify-content:flex-start"><span class="nombre-script">Son del Valle</span></span>
+    <h1>Bienvenido</h1>
+    <p>Ingresa a tu cuenta para ver todo el contenido de la banda.</p>
+    <ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Próximas presentaciones y flyers</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Galería de fotos de la banda</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Integrantes y director</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Guarda los eventos que te interesan</li>
+    </ul>
+  </section>
+  <section class="login-form">
+    <div class="tarjeta-form">
+      <h2 style="text-align:center">Mi cuenta</h2>
+      <div class="pestanas">
+        <button class="activa" data-tab="ingreso" type="button">Ingresar</button>
+        <button data-tab="registro" type="button">Registrarse</button>
+      </div>
+      <form id="form-ingreso">
+        <div class="campo"><label for="ing-correo">Correo</label><input id="ing-correo" type="email" required autocomplete="email"></div>
+        <div class="campo"><label for="ing-clave">Contraseña</label><input id="ing-clave" type="password" required autocomplete="current-password"></div>
+        <button class="btn btn-dorado" style="width:100%" type="submit">Ingresar</button>
+      </form>
+      <form id="form-registro" class="oculto">
+        <div class="campo"><label for="reg-nombre">Nombre</label><input id="reg-nombre" type="text" required autocomplete="name"></div>
+        <div class="campo"><label for="reg-correo">Correo</label><input id="reg-correo" type="email" required autocomplete="email"></div>
+        <div class="campo"><label for="reg-clave">Contraseña (mínimo 6 caracteres)</label><input id="reg-clave" type="password" required minlength="6" autocomplete="new-password"></div>
+        <button class="btn btn-dorado" style="width:100%" type="submit">Crear cuenta</button>
+      </form>
+      <p id="msg" class="mensaje oculto" role="status"></p>
+      <p style="text-align:center;margin:18px 0 0;font-size:.88rem"><a href="index.html">← Volver al inicio</a></p>
+    </div>
+  </section>
+</main>
+<div id="pie"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/respaldo.js?v=4"></script>
+<script src="js/common.js?v=4"></script>
+<script src="js/login.js?v=4"></script>
+</body>
+</html>
